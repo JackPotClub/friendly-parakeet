@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raja Win - Register & Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #140b29;
+      --bg-mid: #231446;
+      --input-bg: rgba(34, 19, 66, 0.86);
+      --input-border: rgba(167, 139, 250, 0.25);
+      --gold-1: #fff0a8;
+      --gold-2: #f2be42;
+      --gold-3: #b47614;
+      --text-muted: #a699c9;
+      --text-light: #f8fafc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: #0d071b;
+      display: flex;
+      justify-content: center;
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 14%, rgba(124, 58, 237, 0.34), transparent 52%),
+        linear-gradient(180deg, #1b0f38 0%, #120926 55%, #0b0618 100%);
+      padding: 18px 18px 34px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .auth-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 18% 36%, rgba(242, 190, 66, 0.08), transparent 28%),
+        radial-gradient(circle at 84% 68%, rgba(139, 92, 246, 0.14), transparent 34%);
+      pointer-events: none;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    /* Frameless compact logo */
+    .brand-hero {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 2px 0 18px;
+    }
+
+    .brand-hero img {
+      max-width: 148px;
+      max-height: 82px;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* Form Fields */
+    .auth-form {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .field-box {
+      width: 100%;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-box:focus-within {
+      border-color: rgba(242, 190, 66, 0.72);
+      box-shadow: 0 0 0 3px rgba(242, 190, 66, 0.12);
+    }
+
+    .phone-prefix {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      padding-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      user-select: none;
+    }
+
+    .field-icon {
+      color: #c4b5fd;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .field-input {
+      flex: 1;
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .field-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .eye-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #d8cef2;
+      margin-top: 2px;
+    }
+
+    .remember-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-wrap input {
+      accent-color: #f2be42;
+      width: 16px;
+      height: 16px;
+    }
+
+    .link-gold {
+      color: #f2be42;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 12.5px;
+    }
+
+    .bonus-chip-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .bonus-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffea96 0%, #d99b26 100%);
+      color: #241300;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(242, 190, 66, 0.28);
+    }
+
+    .btn-gold {
+      width: 100%;
+      height: 50px;
+      border-radius: 999px;
+      border: 1px solid #fff2b2;
+      background: linear-gradient(180deg, #ffe791 0%, #e5ad36 55%, #b67612 100%);
+      color: #241300;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(217, 155, 38, 0.32);
+      transition: transform 0.14s ease;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline-gold {
+      width: 100%;
+      height: 50px;
+      border-radius: 999px;
+      border: 1.4px solid rgba(242, 190, 66, 0.72);
+      background: rgba(24, 13, 48, 0.72);
+      color: #f5c95c;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .btn-outline-gold:active {
+      transform: scale(0.98);
+      background: rgba(242, 190, 66, 0.1);
+    }
+
+    .toast-msg {
+      margin-top: 4px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <header class="top-bar">
+      <button type="button" class="icon-btn" aria-label="Back" onclick="switchMode('login')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" class="icon-btn" aria-label="Support" onclick="showToast('24/7 Support available in app.')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+        </button>
+        <div class="lang-pill">EN</div>
+      </div>
+    </header>
+
+    <!-- Frameless compact logo -->
+    <section class="brand-hero">
+      <img
+        src="https://raw.githubusercontent.com/JackPotClub/glowing-octo-spoon/8d7adfc875dc7165c0992fe5af6ecc9217a8e933/file_00000000d37482118d97cc8426017042.png"
+        alt="Logo"
+        onerror="this.src='https://placehold.co/160x80/231446/f2be42?text=LOGO'"
+      />
+    </section>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+      <div class="field-box">
+        <span class="phone-prefix">+91</span>
+        <input
+          id="regPhone"
+          type="tel"
+          inputmode="numeric"
+          maxlength="10"
+          class="field-input"
+          placeholder="Enter 10-digit phone number"
+          oninput="sanitizePhone(this)"
+          required
+        />
+      </div>
+
+      <div class="field-box">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <input
+          id="regPassword"
+          type="password"
+          class="field-input"
+          placeholder="Enter any password"
+          required
+        />
+        <button type="button" class="eye-btn" onclick="toggleEye('regPassword')" aria-label="Toggle password">👁</button>
+      </div>
+
+      <div class="field-box">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <input
+          id="regConfirmPassword"
+          type="password"
+          class="field-input"
+          placeholder="Enter the password again"
+        />
+        <button type="button" class="eye-btn" onclick="toggleEye('regConfirmPassword')" aria-label="Toggle confirm password">👁</button>
+      </div>
+
+      <div class="field-box">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <input
+          id="regInvite"
+          type="text"
+          class="field-input"
+          value="RAJA777"
+          placeholder="Invite code"
+        />
+      </div>
+
+      <div class="bonus-chip-wrap">
+        <span class="bonus-chip">₹150~500</span>
+      </div>
+
+      <button type="submit" class="btn-gold">Register</button>
+      <button type="button" class="btn-outline-gold" onclick="switchMode('login')">Password Login</button>
+      <div id="regToast" class="toast-msg"></div>
+    </form>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" class="auth-form hidden" onsubmit="handleLogin(event)">
+      <div class="field-box">
+        <span class="phone-prefix">+91</span>
+        <input
+          id="loginPhone"
+          type="tel"
+          inputmode="numeric"
+          maxlength="10"
+          class="field-input"
+          placeholder="Enter 10-digit phone number"
+          oninput="sanitizePhone(this)"
+          required
+        />
+      </div>
+
+      <div class="field-box">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <input
+          id="loginPassword"
+          type="password"
+          class="field-input"
+          placeholder="Enter any password"
+          required
+        />
+        <button type="button" class="eye-btn" onclick="toggleEye('loginPassword')" aria-label="Toggle password">👁</button>
+      </div>
+
+      <div class="meta-row">
+        <label class="remember-wrap">
+          <input id="rememberPwd" type="checkbox" checked />
+          <span>Remember password</span>
+        </label>
+        <button type="button" class="link-gold" onclick="showToast('Any password works to continue.', 'login')">Forgot Password</button>
+      </div>
+
+      <button type="submit" class="btn-gold" style="margin-top: 10px;">Login</button>
+      <button type="button" class="btn-outline-gold" onclick="switchMode('register')">Register Now</button>
+      <div id="loginToast" class="toast-msg"></div>
+    </form>
+  </div>
+
+  <script>
+    function sanitizePhone(input) {
+      input.value = input.value.replace(/\D/g, '').slice(0, 10);
+    }
+
+    function switchMode(mode) {
+      const regForm = document.getElementById('registerForm');
+      const loginForm = document.getElementById('loginForm');
+      if (mode === 'login') {
+        regForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+      }
+    }
+
+    function toggleEye(inputId) {
+      const el = document.getElementById(inputId);
+      if (el) el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function showToast(msg, formType = 'register') {
+      const el = document.getElementById(formType === 'login' ? 'loginToast' : 'regToast');
+      if (el) el.textContent = msg;
+    }
+
+    function getRandomBonus() {
+      return Math.floor(Math.random() * (500 - 150 + 1)) + 150;
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const phone = document.getElementById('regPhone').value.replace(/\D/g, '');
+      const pwd = document.getElementById('regPassword').value;
+      const invite = document.getElementById('regInvite').value.trim() || 'RAJA777';
+
+      if (phone.length !== 10) {
+        showToast('Please enter exactly 10 digits.', 'register');
+        return;
+      }
+
+      const bonus = getRandomBonus();
+      localStorage.setItem('rajawin_user', JSON.stringify({ phone, pwd, invite, bonus, loggedIn: true }));
+      showToast(`Registered! Bonus ₹${bonus} credited. Redirecting...`, 'register');
+
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 650);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('loginPhone').value.replace(/\D/g, '');
+      const pwd = document.getElementById('loginPassword').value;
+
+      if (phone.length !== 10) {
+        showToast('Please enter exactly 10 digits.', 'login');
+        return;
+      }
+
+      const existing = JSON.parse(localStorage.getItem('rajawin_user') || 'null');
+      const bonus = existing && existing.bonus ? existing.bonus : getRandomBonus();
+      localStorage.setItem('rajawin_user', JSON.stringify({ phone, pwd, bonus, loggedIn: true }));
+      showToast('Login successful! Redirecting...', 'login');
+
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 550);
+    }
+  </script>
+</body>
+</html>
