@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raja Win - Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #180d33;
+      --bg-card: #24144b;
+      --border-soft: rgba(167, 139, 250, 0.22);
+      --text-light: #ffffff;
+      --text-muted: #b8addb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: #0d071c;
+      display: flex;
+      justify-content: center;
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.28), transparent 42%),
+        linear-gradient(180deg, #1d103d 0%, #140b2b 55%, #0f0821 100%);
+      padding-bottom: 98px;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(24, 13, 51, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand-logo { height: 30px; width: auto; object-fit: contain; display: block; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+
+    .balance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(45, 26, 92, 0.95);
+      border: 1px solid rgba(242, 190, 66, 0.35);
+      border-radius: 999px;
+      padding: 4px 6px 4px 5px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .coin-icon { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+
+    .plus-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .icon-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .main-content { padding: 10px 12px 0; }
+
+    .banner-slider {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 190, 66, 0.25);
+      background: #24144b;
+      margin-bottom: 10px;
+    }
+
+    .banner-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .banner-slide { min-width: 100%; aspect-ratio: 16 / 8.2; object-fit: cover; display: block; }
+
+    .banner-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.4); cursor: pointer; }
+    .dot.active { width: 18px; background: #f2be42; }
+
+    .notice-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(36, 20, 75, 0.92);
+      border: 1px solid rgba(242, 190, 66, 0.28);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 14px;
+    }
+
+    .notice-text { flex: 1; font-size: 12px; color: #e9e4f8; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .details-btn {
+      background: linear-gradient(180deg, #ffe791 0%, #e5ad36 100%);
+      color: #241300;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 2px 10px; }
+    .section-title { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; }
+    .title-gem { width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); background: linear-gradient(135deg, #fff1a8, #d99b26); display: inline-block; }
+    .view-all { font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+
+    .featured-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .featured-row::-webkit-scrollbar { display: none; }
+    .featured-card { min-width: 96px; width: 96px; border-radius: 14px; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-soft); flex-shrink: 0; }
+    .featured-card img { width: 100%; height: 96px; object-fit: cover; display: block; }
+
+    .promo-duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0 4px; }
+    .promo-card {
+      background: linear-gradient(180deg, #35206b 0%, #24144b 100%);
+      border: 1px solid rgba(242, 190, 66, 0.25);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 126px;
+    }
+
+    .promo-tag { font-size: 10.5px; font-weight: 700; color: #fde68a; }
+    .promo-title { font-size: 16px; font-weight: 800; color: #f5b93a; margin: 2px 0 6px; }
+    .promo-desc { font-size: 11px; color: #e2dcf5; font-weight: 600; margin-bottom: 10px; }
+
+    .claim-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid #fff2b2;
+      background: linear-gradient(180deg, #ffe791 0%, #e5ad36 60%, #b67612 100%);
+      color: #241300;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .claim-btn::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -75%;
+      width: 55%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-24deg);
+      animation: btnShine 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .top-games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .top-game-card { border-radius: 14px; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-soft); }
+    .top-game-card img { width: 100%; aspect-ratio: 3 / 3.7; object-fit: cover; display: block; }
+    .top-game-label { text-align: center; font-size: 11px; font-weight: 800; padding: 6px 4px; background: rgba(18, 10, 41, 0.9); text-transform: uppercase; }
+
+    .category-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .cat-pill {
+      background: rgba(36, 20, 75, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .cat-pill.active { background: linear-gradient(180deg, #432882 0%, #2c1859 100%); border-color: rgba(242, 190, 66, 0.6); color: #fff; }
+
+    .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding-bottom: 16px; }
+    .grid-game-card { border-radius: 14px; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-soft); }
+    .grid-game-card img { width: 100%; aspect-ratio: 3 / 3.5; object-fit: cover; display: block; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 70px;
+      background: linear-gradient(180deg, #271652 0%, #170d33 100%);
+      border-top: 1px solid rgba(167, 139, 250, 0.22);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 0 4px;
+      z-index: 60;
+    }
+
+    .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .nav-btn.active { color: #f2be42; }
+    .nav-btn img { width: 24px; height: 24px; object-fit: contain; }
+
+    .wheel-btn-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin-top: -12px; gap: 1px; }
+    .wheel-icon { width: 62px; height: 62px; object-fit: contain; animation: slowSpin 10s linear infinite; }
+    @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+    /* Locked Floating Popup Modal Overlay (no close button) */
+    .floating-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 5, 22, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .floating-box {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: floatUpDown 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .floating-img {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.65));
+    }
+
+    .floating-fallback {
+      width: 250px;
+      padding: 22px 18px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #3b1d7a, #1d0e3d);
+      border: 1.5px solid #f2be42;
+      text-align: center;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .floating-fallback h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffe791;
+      margin-bottom: 6px;
+    }
+
+    .floating-fallback p {
+      font-size: 13px;
+      color: #e9e4f8;
+    }
+
+    .floating-claim-btn {
+      position: relative;
+      overflow: hidden;
+      width: 210px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1.5px solid #fff3b5;
+      background: linear-gradient(180deg, #ffeb99 0%, #e5ad36 55%, #b47310 100%);
+      color: #241300;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(242, 190, 66, 0.4);
+    }
+
+    .floating-claim-btn::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -75%;
+      width: 55%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      transform: skewX(-24deg);
+      animation: btnShine 2.1s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnShine {
+      0% { left: -75%; }
+      55%, 100% { left: 135%; }
+    }
+
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18, 10, 41, 0.96);
+      border: 1px solid #f2be42;
+      color: #fef3c7;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 100;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <img class="brand-logo" src="https://raw.githubusercontent.com/JackPotClub/glowing-octo-spoon/8d7adfc875dc7165c0992fe5af6ecc9217a8e933/file_00000000d37482118d97cc8426017042.png" alt="Raja Win" />
+      <div class="header-right">
+        <div class="balance-pill">
+          <img class="coin-icon" src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/f1b675dd6935ffdbc1ae3b0c2bbbc6054fd1d294/icon_coin-c935ad85%20(1).webp" alt="Coin" />
+          <span id="userBalance">₹150.00</span>
+          <button class="plus-btn" onclick="showToast('Deposit section opened')">+</button>
+        </div>
+        <button class="icon-circle" onclick="showToast('No new messages')">✉</button>
+        <div class="icon-circle" onclick="showToast('Language: EN')">EN</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="banner-slider">
+        <div class="banner-track" id="bannerTrack">
+          <img class="banner-slide" src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/010338299-200140-file_20261022130338105.webp" alt="Promo Poster 1" />
+          <img class="banner-slide" src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/074658316-395975-file_20261210074658296.webp" alt="Promo Poster 2" />
+        </div>
+        <div class="banner-dots" id="bannerDots">
+          <span class="dot active" onclick="goSlide(0)"></span>
+          <span class="dot" onclick="goSlide(1)"></span>
+        </div>
+      </div>
+
+      <div class="notice-bar">
+        <span>🔊</span>
+        <span class="notice-text">【Welcome to Raja Win】 Instant deposit &amp; withdrawal active.</span>
+        <button class="details-btn" onclick="showToast('24/7 Instant Payouts Active')">Details</button>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title"><span class="title-gem"></span><span>Featured Games</span></div>
+        <span class="view-all">•••</span>
+      </div>
+      <div class="featured-row">
+        <div class="featured-card"><img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/030918520-36971-file_20260507150918513.webp" alt="Wingo"></div>
+        <div class="featured-card"><img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/114718831-331375-file_20261127114718828.webp" alt="Aviator Spribe"></div>
+        <div class="featured-card"><img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/041345403-34766-file_20260502161345377%20(1).webp" alt="Chicken Road 2"></div>
+        <div class="featured-card"><img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/052507401-334539-file_20261128052507365.webp" alt="Fortune Gems 2"></div>
+        <div class="featured-card"><img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/052507567-334541-file_20261128052507534.webp" alt="Go Rush"></div>
+      </div>
+
+      <div class="promo-duo">
+        <div class="promo-card">
+          <div>
+            <div class="promo-tag">Invite &amp;</div>
+            <div class="promo-title">Earn</div>
+            <div class="promo-desc">Your Treasure Chests Await</div>
+          </div>
+          <button class="claim-btn" onclick="window.location.href='next.html'">Claim Now</button>
+        </div>
+        <div class="promo-card">
+          <div>
+            <div class="promo-tag">Limited Time</div>
+            <div class="promo-title">Event</div>
+            <div class="promo-desc">Try Your Fortune Spin</div>
+          </div>
+          <button class="claim-btn" onclick="window.location.href='next.html'">Claim Now</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title"><span class="title-gem"></span><span>Top Games</span></div>
+        <span class="view-all">View All ›</span>
+      </div>
+      <div class="top-games-grid">
+        <div class="top-game-card">
+          <img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/030918520-36971-file_20260507150918513.webp" alt="Wingo">
+          <div class="top-game-label">WINGO</div>
+        </div>
+        <div class="top-game-card">
+          <img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/114718831-331375-file_20261127114718828.webp" alt="Aviator">
+          <div class="top-game-label">AVIATOR</div>
+        </div>
+        <div class="top-game-card">
+          <img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/041345403-34766-file_20260502161345377%20(1).webp" alt="Chicken Road 2">
+          <div class="top-game-label">CHICKEN ROAD 2</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title"><span class="title-gem"></span><span>Category</span></div>
+      </div>
+      <div class="category-tabs">
+        <button class="cat-pill active" onclick="filterGames('all', this)">All</button>
+        <button class="cat-pill" onclick="filterGames('lottery', this)">Lottery</button>
+        <button class="cat-pill" onclick="filterGames('crash', this)">Crash</button>
+        <button class="cat-pill" onclick="filterGames('slots', this)">Slots</button>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        <img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/f7b19fcc842a8bd90be3b26765feb052b3933550/home_a-31c2b291.webp" alt="Home">
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" onclick="showToast('Promo section')">
+        <img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/activity-0f8b7dec%20(2).webp" alt="Promo">
+        <span>Promo</span>
+      </button>
+      <button class="nav-btn wheel-btn-wrap" onclick="document.getElementById('floatingClaimPopup').style.display='flex'">
+        <img class="wheel-icon" src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/turntable_home-783aa091%20(2).webp" alt="Wheel">
+        <span>Wheel</span>
+      </button>
+      <button class="nav-btn" onclick="showToast('Earn & Refer')">
+        <img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/promotion-ecd75cb4%20(2).webp" alt="Earn">
+        <span>Earn</span>
+      </button>
+      <button class="nav-btn" onclick="showToast('My Account')">
+        <img src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/main-00c8af17%20(2).webp" alt="Mine">
+        <span>Mine</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Locked Floating Claim Popup (Close button removed + Shine active) -->
+  <div class="floating-overlay" id="floatingClaimPopup">
+    <div class="floating-box">
+      <img
+        id="floatingRewardImg"
+        class="floating-img"
+        src="https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/e531cecf6bee8b680deba4ca06c6fe5c452c75b4/file_00000000fc3c8211a32129d1eac8b473.png"
+        alt="Reward"
+        onerror="handleRewardImgError(this)"
+      />
+      <div id="floatingFallbackCard" class="floating-fallback" style="display:none;">
+        <h3>Special Bonus</h3>
+        <p>Tap Claim to continue to your reward page</p>
+      </div>
+      <button type="button" class="floating-claim-btn" onclick="window.location.href='next.html'">Claim</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const BASE = 'https://raw.githubusercontent.com/JackPotClub/improved-octo-goggles/78712512664ca909ff10390cfeeee639e6b0913e/';
+    const GAMES = [
