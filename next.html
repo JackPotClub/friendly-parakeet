@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raja Win - VIP Channel Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-card: rgba(34, 18, 74, 0.78);
+      --bg-card-hover: rgba(52, 28, 112, 0.9);
+      --gold-border: rgba(245, 200, 92, 0.42);
+      --gold-bright: #ffe89e;
+      --gold-mid: #e6b038;
+      --gold-dark: #9c5f09;
+      --emerald-bright: #34d399;
+      --emerald-dark: #047857;
+      --text-light: #ffffff;
+      --text-muted: #c7bceb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: #090514;
+      display: flex;
+      justify-content: center;
+      color: var(--text-light);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 200, 92, 0.16), transparent 40%),
+        radial-gradient(circle at 12% 28%, rgba(139, 92, 246, 0.25), transparent 45%),
+        radial-gradient(circle at 88% 72%, rgba(217, 155, 38, 0.12), transparent 48%),
+        linear-gradient(180deg, #1b0f3b 0%, #110926 56%, #090514 100%);
+      padding: 16px 14px 36px;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.88);
+    }
+
+    /* Top Bar with Bigger VIP Logo */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 200, 92, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 200, 92, 0.28);
+      color: #ffe89e;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 48px;
+      max-width: 195px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 14px rgba(245, 200, 92, 0.35));
+    }
+
+    .page-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(245, 200, 92, 0.24), rgba(139, 92, 246, 0.18));
+      border: 1px solid rgba(245, 200, 92, 0.65);
+      color: #fff0b8;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* Royal Hero Card */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(56, 30, 122, 0.72), rgba(24, 12, 56, 0.92));
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 17px 15px 15px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 240, 184, 0.28);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(255, 232, 158, 0.26), transparent 70%);
+      pointer-events: none;
+    }
+
+    .vip-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #241300;
+      background: linear-gradient(90deg, #ffe89e, #e6b038);
+      margin-bottom: 7px;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe89e 55%, #e6b038 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-box {
+      margin-top: 13px;
+      background: rgba(9, 5, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 15px;
+      padding: 10px 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f5c85c, #ffe89e, #34d399);
+      box-shadow: 0 0 12px rgba(245, 200, 92, 0.45);
+      transition: width 0.35s ease;
+    }
+
+    /* 2-Column Luxury Grid */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .channel-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: 15px 10px 12px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 200, 92, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .channel-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 232, 158, 0.65);
+    }
+
+    .channel-card:active {
+      transform: scale(0.97);
+    }
+
+    .channel-card.last-odd {
+      grid-column: 1 / -1;
+      max-width: 220px;
+      width: 100%;
+      justify-self: center;
+    }
+
+    .channel-card.verifying {
+      border-color: #ffe89e;
+      background: linear-gradient(160deg, rgba(110, 68, 16, 0.72), rgba(34, 18, 74, 0.85));
+    }
+
+    .channel-card.verified {
+      border-color: rgba(52, 211, 153, 0.85);
+      background: linear-gradient(160deg, rgba(12, 74, 58, 0.86), rgba(15, 38, 48, 0.92));
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.16);
+    }
+
+    .tg-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #56ccf2, #0c69a8);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 9px;
+      box-shadow: 0 6px 14px rgba(12, 105, 168, 0.35);
+    }
+
+    .channel-card.verified .tg-badge {
+      background: linear-gradient(145deg, #34d399, #047857);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.38);
+    }
+
+    .ch-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+    }
+
+    .action-pill {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 11px;
+      height: 35px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 245, 196, 0.85);
+      background: linear-gradient(180deg, #fff0b3 0%, #e6b038 58%, #9c5f09 100%);
+      color: #211100;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(230, 176, 56, 0.28);
+    }
+
+    .action-pill.verifying {
+      background: linear-gradient(180deg, #fde68a 0%, #d97706 100%);
+      color: #1f1200;
+    }
+
+    .action-pill.verified {
+      border-color: rgba(167, 243, 208, 0.85);
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Footer Actions */
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      height: 50px;
+      border-radius: 999px;
+      border: 1.5px solid #fff3c0;
+      background: linear-gradient(180deg, #fff0b3 0%, #e6b038 56%, #9c5f09 100%);
+      color: #211100;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(230, 176, 56, 0.35);
+    }
+
+    .btn-primary.ready {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -75%;
+      width: 55%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      transform: skewX(-24deg);
+      animation: btnShine 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnShine {
+      0% { left: -75%; }
+      55%, 100% { left: 135%; }
+    }
+
+    .btn-secondary {
+      height: 50px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(245, 200, 92, 0.65);
+      background: rgba(34, 18, 74, 0.85);
+      color: #ffe89e;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 9, 38, 0.96);
+      border: 1px solid #f5c85c;
+      color: #fff0b8;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 999;
+      display: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <button type="button" class="icon-btn" onclick="window.location.href='home.html'" aria-label="Back">‹</button>
+      <img
+        class="brand-logo"
+        src="https://raw.githubusercontent.com/JackPotClub/glowing-octo-spoon/8d7adfc875dc7165c0992fe5af6ecc9217a8e933/file_00000000d37482118d97cc8426017042.png"
+        alt="Raja Win"
+      />
+      <div class="page-pill" id="pageIndicator">Page 1 / 2</div>
+    </header>
+
+    <section class="hero-card">
+      <span class="vip-tag">VIP Pass Verification</span>
+      <h1 class="hero-title">Join &amp; Verify Channels</h1>
+      <p class="hero-sub">Kisi bhi channel par tap karke join karo — verify hote hi next page unlock hoga.</p>
+
+      <div class="progress-box">
+        <div class="progress-top">
+          <span id="progressLabel">Verified: 0 / 7</span>
+          <span id="progressPct" style="color:#ffe89e;">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="channel-grid" id="channelGrid"></div>
+
+    <div class="footer-actions">
+      <button type="button" class="btn-secondary" id="prevPageBtn" onclick="switchPage(1)" style="display:none;">Prev Page</button>
+      <button type="button" class="btn-primary" id="nextPageBtn" onclick="handleFooterAction()">Next Page</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const PAGES = {
+      1: [
+        { id: 'p1_1', name: 'Channel 1', url: 'https://t.me/+6b3UnK_n1eY4OWY1' },
+        { id: 'p1_2', name: 'Channel 2', url: 'https://t.me/+uEka-YCC4eRlOTE1' },
+        { id: 'p1_3', name: 'Channel 3', url: 'https://t.me/+9swbyaquUmplZDFl' },
+        { id: 'p1_4', name: 'Channel 4', url: 'https://t.me/+chzf9UOFv3k5YzZl' },
+        { id: 'p1_5', name: 'Channel 5', url: 'https://t.me/+begD9A6PN59iNDRl' },
+        { id: 'p1_6', name: 'Channel 6', url: 'https://t.me/+RBQCvv35OZIzMzhl' },
+        { id: 'p1_7', name: 'Channel 7', url: 'https://t.me/+bvVjB2XzxAs3Zjdl' }
+      ],
+      2: [
+        { id: 'p2_1', name: 'Channel 8', url: 'https://t.me/+BpJbVMOtfAo2YzM1' },
+        { id: 'p2_2', name: 'Channel 9', url: 'https://t.me/+GZpcfURaMzgwZGU1' },
+        { id: 'p2_3', name: 'Channel 10', url: 'https://t.me/+y5BCScWVt1AxOGVl' },
+        { id: 'p2_4', name: 'Channel 11', url: 'https://t.me/+Y-lu6t_1ncY2OGRl' },
+        { id: 'p2_5', name: 'Channel 12', url: 'https://t.me/+jBdCewVoJAIwMjk1' },
+        { id: 'p2_6', name: 'Channel 13', url: 'https://t.me/+gKASblqWx90wYzVl' },
+        { id: 'p2_7', name: 'Channel 14', url: 'https://t.me/+sS3XrDL-R-80OTRl' },
+        { id: 'p2_8', name: 'All Free Yono', url: 'https://t.me/AllFreeYono' },
+        { id: 'p2_9', name: 'Channel 16', url: 'https://t.me/+g72q9AF-m71lNTg1' },
+        { id: 'p2_10', name: 'Channel 17', url: 'https://t.me/+RCxHUd6FhdUwMGI1' }
+      ]
+    };
+
+    const STORAGE_KEY = 'rajawin_verified_channels_v2';
+    let currentPage = 1;
+    const verifyingIds = new Set();
+    let verifiedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2200);
+    }
+
+    function saveVerified() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...verifiedSet]));
+    }
+
+    function joinAndVerify(id, url) {
+      if (verifiedSet.has(id) || verifyingIds.has(id)) return;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+      verifyingIds.add(id);
+      renderPage();
+
+      setTimeout(() => {
+        verifyingIds.delete(id);
+        verifiedSet.add(id);
+        saveVerified();
+        renderPage();
+        showToast('Verified ✓');
+      }, 2200);
+    }
+
+    function isPageComplete(pageNum) {
+      return PAGES[pageNum].every(ch => verifiedSet.has(ch.id));
+    }
+
+    function switchPage(pageNum) {
+      if (pageNum === 2 && !isPageComplete(1)) {
+        showToast('Pehle Page 1 ke sabhi channels verify karo!');
+        return;
+      }
+      currentPage = pageNum;
+      renderPage();
+    }
+
+    function handleFooterAction() {
+      if (currentPage === 1) {
+        if (!isPageComplete(1)) {
+          showToast('Page 1 ke sabhi 7 channels join & verify karo.');
+          return;
+        }
+        currentPage = 2;
+        renderPage();
+      } else {
+        if (!isPageComplete(2)) {
+          showToast('Page 2 ke sabhi 10 channels join & verify karo.');
+          return;
+        }
+        verifiedSet.clear();
+        verifyingIds.clear();
+        saveVerified();
+        currentPage = 1;
+        showToast('Done! Starting again from Page 1...');
+        renderPage();
+      }
+    }
+
+    function renderPage() {
+      const list = PAGES[currentPage];
+      const verifiedCount = list.filter(ch => verifiedSet.has(ch.id)).length;
+      const total = list.length;
+      const pct = Math.round((verifiedCount / total) * 100);
+      const pageDone = verifiedCount === total;
+      const isOdd = total % 2 === 1;
+
+      document.getElementById('pageIndicator').textContent = `Page ${currentPage} / 2`;
+      document.getElementById('progressLabel').textContent = `Verified: ${verifiedCount} / ${total}`;
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+
+      document.getElementById('prevPageBtn').style.display = currentPage === 2 ? 'inline-flex' : 'none';
+      const nextBtn = document.getElementById('nextPageBtn');
+      nextBtn.classList.toggle('ready', pageDone);
+      nextBtn.textContent = currentPage === 1
+        ? (pageDone ? 'Next Page →' : 'Verify Page 1 First')
+        : (pageDone ? 'Done (Restart Page 1)' : 'Verify Page 2 First');
+
+      const container = document.getElementById('channelGrid');
+      container.innerHTML = list.map((ch, idx) => {
+        const isVerified = verifiedSet.has(ch.id);
+        const isVerifying = verifyingIds.has(ch.id);
+        const oddClass = (isOdd && idx === total - 1) ? 'last-odd' : '';
+
+        let stateClass = '';
+        let btnText = 'Join';
+
+        if (isVerified) {
+          stateClass = 'verified';
+          btnText = 'Verified ✓';
+        } else if (isVerifying) {
+          stateClass = 'verifying';
+          btnText = 'Verifying...';
+        }
+
+        return `
+          <div class="channel-card ${oddClass} ${stateClass}" onclick="joinAndVerify('${ch.id}', '${ch.url}')">
+            <div class="tg-badge">${isVerified ? '✓' : (idx + 1)}</div>
+            <div class="ch-name">${ch.name}</div>
+            <button type="button" class="action-pill ${stateClass}">${btnText}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>
