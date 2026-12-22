@@ -359,6 +359,8 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      align-items: center;
+      justify-content: center;
     }
 
     .toast {
@@ -383,7 +385,7 @@
 <body>
   <div class="app-shell">
     <header class="top-bar">
-      <button type="button" class="icon-btn" onclick="window.location.href='home.html'" aria-label="Back">‹</button>
+      <button type="button" class="icon-btn" onclick="goBackHome()" aria-label="Back">‹</button>
       <img
         class="brand-logo"
         src="https://raw.githubusercontent.com/JackPotClub/glowing-octo-spoon/8d7adfc875dc7165c0992fe5af6ecc9217a8e933/file_00000000d37482118d97cc8426017042.png"
@@ -395,11 +397,11 @@
     <section class="hero-card">
       <span class="vip-tag">VIP Pass Verification</span>
       <h1 class="hero-title">Join &amp; Verify Channels</h1>
-      <p class="hero-sub">Kisi bhi channel par tap karke join karo — verify hote hi next page unlock hoga.</p>
+      <p class="hero-sub">Kisi bhi channel par tap karke join karo — back jaane par dobara join karna hoga.</p>
 
       <div class="progress-box">
         <div class="progress-top">
-          <span id="progressLabel">Verified: 0 / 7</span>
+          <span id="progressLabel">Verified: 0 / 9</span>
           <span id="progressPct" style="color:#ffe89e;">0%</span>
         </div>
         <div class="progress-track">
@@ -430,28 +432,30 @@
         { id: 'p1_7', name: 'Channel 7', url: 'https://t.me/+bvVjB2XzxAs3Zjdl' },
         { id: 'p1_8', name: 'Channel 8', url: 'https://t.me/+aO-YTzumu-tiODE1' },
         { id: 'p1_9', name: 'Channel 9', url: 'https://t.me/+lST0hkNWjm1mNDA1' }
-      ]
+      ],
       2: [
-        { id: 'p2_1', name: 'Channel 8', url: 'https://t.me/+BpJbVMOtfAo2YzM1' },
-        { id: 'p2_2', name: 'Channel 9', url: 'https://t.me/+GZpcfURaMzgwZGU1' },
-        { id: 'p2_3', name: 'Channel 10', url: 'https://t.me/+y5BCScWVt1AxOGVl' },
-        { id: 'p2_4', name: 'Channel 11', url: 'https://t.me/+dp4upfXe4IxkNDNl' },
-        { id: 'p2_5', name: 'Channel 12', url: 'https://t.me/+iGIFKMfAUDc1OTg1' },
-        { id: 'p2_6', name: 'Channel 13', url: 'https://t.me/+drM0h7PfSlwzZTRl' },
-        { id: 'p2_7', name: 'Channel 14', url: 'https://t.me/+Y-lu6t_1ncY2OGRl' },
-        { id: 'p2_8', name: 'Channel 15', url: 'https://t.me/+_CQe6qI_awtlMjc1' },
-        { id: 'p2_9', name: 'Channel 16', url: 'https://t.me/+gKASblqWx90wYzVl' },
-        { id: 'p2_10', name: 'Channel 17', url: 'https://t.me/+sS3XrDL-R-80OTRl' },
+        { id: 'p2_1', name: 'Channel 10', url: 'https://t.me/+BpJbVMOtfAo2YzM1' },
+        { id: 'p2_2', name: 'Channel 11', url: 'https://t.me/+GZpcfURaMzgwZGU1' },
+        { id: 'p2_3', name: 'Channel 12', url: 'https://t.me/+y5BCScWVt1AxOGVl' },
+        { id: 'p2_4', name: 'Channel 13', url: 'https://t.me/+dp4upfXe4IxkNDNl' },
+        { id: 'p2_5', name: 'Channel 14', url: 'https://t.me/+iGIFKMfAUDc1OTg1' },
+        { id: 'p2_6', name: 'Channel 15', url: 'https://t.me/+drM0h7PfSlwzZTRl' },
+        { id: 'p2_7', name: 'Channel 16', url: 'https://t.me/+Y-lu6t_1ncY2OGRl' },
+        { id: 'p2_8', name: 'Channel 17', url: 'https://t.me/+_CQe6qI_awtlMjc1' },
+        { id: 'p2_9', name: 'Channel 18', url: 'https://t.me/+gKASblqWx90wYzVl' },
+        { id: 'p2_10', name: 'Channel 19', url: 'https://t.me/+sS3XrDL-R-80OTRl' },
         { id: 'p2_11', name: 'All Free Yono', url: 'https://t.me/AllFreeYono' },
-        { id: 'p2_12', name: 'Channel 18', url: 'https://t.me/+g72q9AF-m71lNTg1' },
-        { id: 'p2_13', name: 'Channel 19', url: 'https://t.me/+RCxHUd6FhdUwMGI1' }
+        { id: 'p2_12', name: 'Channel 20', url: 'https://t.me/+g72q9AF-m71lNTg1' },
+        { id: 'p2_13', name: 'Channel 21', url: 'https://t.me/+RCxHUd6FhdUwMGI1' }
       ]
     };
 
-    const STORAGE_KEY = 'rajawin_verified_channels_v2';
+    // Purana saved data clear kar do taaki back/refresh par firse join karna pade
+    localStorage.removeItem('rajawin_verified_channels_v2');
+
     let currentPage = 1;
     const verifyingIds = new Set();
-    let verifiedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    const verifiedSet = new Set();
 
     let toastTimer;
     function showToast(msg) {
@@ -462,9 +466,24 @@
       toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2200);
     }
 
-    function saveVerified() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...verifiedSet]));
+    function resetAllProgress() {
+      verifiedSet.clear();
+      verifyingIds.clear();
+      currentPage = 1;
+      renderPage();
     }
+
+    function goBackHome() {
+      resetAllProgress();
+      window.location.href = 'home.html';
+    }
+
+    // Agar browser cache (back button) se page wapas aaye toh reset ho jaye
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        resetAllProgress();
+      }
+    });
 
     function joinAndVerify(id, url) {
       if (verifiedSet.has(id) || verifyingIds.has(id)) return;
@@ -476,7 +495,6 @@
       setTimeout(() => {
         verifyingIds.delete(id);
         verifiedSet.add(id);
-        saveVerified();
         renderPage();
         showToast('Verified ✓');
       }, 2200);
@@ -488,7 +506,7 @@
 
     function switchPage(pageNum) {
       if (pageNum === 2 && !isPageComplete(1)) {
-        showToast('Pehle Page 1 ke sabhi channels verify karo!');
+        showToast(`Pehle Page 1 ke sabhi ${PAGES[1].length} channels verify karo!`);
         return;
       }
       currentPage = pageNum;
@@ -498,22 +516,18 @@
     function handleFooterAction() {
       if (currentPage === 1) {
         if (!isPageComplete(1)) {
-          showToast('Page 1 ke sabhi 7 channels join & verify karo.');
+          showToast(`Page 1 ke sabhi ${PAGES[1].length} channels join & verify karo.`);
           return;
         }
         currentPage = 2;
         renderPage();
       } else {
         if (!isPageComplete(2)) {
-          showToast('Page 2 ke sabhi 10 channels join & verify karo.');
+          showToast(`Page 2 ke sabhi ${PAGES[2].length} channels join & verify karo.`);
           return;
         }
-        verifiedSet.clear();
-        verifyingIds.clear();
-        saveVerified();
-        currentPage = 1;
+        resetAllProgress();
         showToast('Done! Starting again from Page 1...');
-        renderPage();
       }
     }
 
