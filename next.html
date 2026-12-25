@@ -353,11 +353,11 @@
         <span class="audio-status" id="audioStatus">Tap to enable audio</span>
       </div>
       <h1 class="hero-title">Join &amp; Verify Channels</h1>
-      <p class="hero-sub">Har channel join karke verify karein, uske baad next page unlock hoga.</p>
+      <p class="hero-sub">Har channel join karke verify karein. Page se back aane par verification reset ho jayega.</p>
 
       <div class="progress-box">
         <div class="progress-top">
-          <span id="progressLabel">Verified: 0 / 7</span>
+          <span id="progressLabel">Verified: 0 / 10</span>
           <span id="progressPct" style="color: var(--gold-soft);">0%</span>
         </div>
         <div class="progress-track">
@@ -379,32 +379,42 @@
   <script>
     const PAGES = {
       1: [
-        { id: 'p1_1', name: 'Channel 1', url: 'https://t.me/+6b3UnK_n1eY4OWY1' },
+        { id: 'p1_1', name: 'Channel 1', url: 'https://t.me/+A4giRjuLZbgyOTA1' },
         { id: 'p1_2', name: 'Channel 2', url: 'https://t.me/+uEka-YCC4eRlOTE1' },
         { id: 'p1_3', name: 'Channel 3', url: 'https://t.me/+9swbyaquUmplZDFl' },
         { id: 'p1_4', name: 'Channel 4', url: 'https://t.me/+chzf9UOFv3k5YzZl' },
         { id: 'p1_5', name: 'Channel 5', url: 'https://t.me/+begD9A6PN59iNDRl' },
-        { id: 'p1_6', name: 'Channel 6', url: 'https://t.me/+RBQCvv35OZIzMzhl' },
-        { id: 'p1_7', name: 'Channel 7', url: 'https://t.me/+bvVjB2XzxAs3Zjdl' }
+        { id: 'p1_6', name: 'Channel 6', url: 'https://t.me/+GD4P_nATeM85NmNl' },
+        { id: 'p1_7', name: 'Channel 7', url: 'https://t.me/+V0HGeGIrhqwzNmM1' },
+        { id: 'p1_8', name: 'Channel 8', url: 'https://t.me/+bvVjB2XzxAs3Zjdl' },
+        { id: 'p1_9', name: 'Channel 9', url: 'https://t.me/+BpJbVMOtfAo2YzM1' },
+        { id: 'p1_10', name: 'Channel 10', url: 'https://t.me/+lST0hkNWjm1mNDA1' }
       ],
       2: [
-        { id: 'p2_1', name: 'Channel 8', url: 'https://t.me/+BpJbVMOtfAo2YzM1' },
-        { id: 'p2_2', name: 'Channel 9', url: 'https://t.me/+GZpcfURaMzgwZGU1' },
-        { id: 'p2_3', name: 'Channel 10', url: 'https://t.me/+y5BCScWVt1AxOGVl' },
-        { id: 'p2_4', name: 'Channel 11', url: 'https://t.me/+Y-lu6t_1ncY2OGRl' },
-        { id: 'p2_5', name: 'Channel 12', url: 'https://t.me/+jBdCewVoJAIwMjk1' },
-        { id: 'p2_6', name: 'Channel 13', url: 'https://t.me/+gKASblqWx90wYzVl' },
-        { id: 'p2_7', name: 'Channel 14', url: 'https://t.me/+sS3XrDL-R-80OTRl' },
-        { id: 'p2_8', name: 'All Free Yono', url: 'https://t.me/AllFreeYono' },
-        { id: 'p2_9', name: 'Channel 16', url: 'https://t.me/+g72q9AF-m71lNTg1' },
-        { id: 'p2_10', name: 'Channel 17', url: 'https://t.me/+RCxHUd6FhdUwMGI1' }
+        { id: 'p2_1', name: 'Channel 10', url: 'https://t.me/+A4giRjuLZbgyOTA1' },
+        { id: 'p2_2', name: 'Channel 11', url: 'https://t.me/+GZpcfURaMzgwZGU1' },
+        { id: 'p2_3', name: 'Channel 12', url: 'https://t.me/+y5BCScWVt1AxOGVl' },
+        { id: 'p2_4', name: 'Channel 13', url: 'https://t.me/+dp4upfXe4IxkNDNl' },
+        { id: 'p2_5', name: 'Channel 14', url: 'https://t.me/+iGIFKMfAUDc1OTg1' },
+        { id: 'p2_6', name: 'Channel 15', url: 'https://t.me/+drM0h7PfSlwzZTRl' },
+        { id: 'p2_7', name: 'Channel 16', url: 'https://t.me/+Y-lu6t_1ncY2OGRl' },
+        { id: 'p2_8', name: 'Channel 17', url: 'https://t.me/+_CQe6qI_awtlMjc1' },
+        { id: 'p2_9', name: 'Channel 18', url: 'https://t.me/+gKASblqWx90wYzVl' },
+        { id: 'p2_10', name: 'Channel 19', url: 'https://t.me/+sS3XrDL-R-80OTRl' },
+        { id: 'p2_11', name: 'All Free Yono', url: 'https://t.me/AllFreeYono' },
+        { id: 'p2_12', name: 'Channel 20', url: 'https://t.me/+g72q9AF-m71lNTg1' },
+        { id: 'p2_13', name: 'Channel 21', url: 'https://t.me/+RCxHUd6FhdUwMGI1' }
       ]
     };
 
-    const STORAGE_KEY = 'rajawin_verified_channels_v2';
+    const LEGACY_STORAGE_KEY = 'rajawin_verified_channels_v2';
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
+
     let currentPage = 1;
     const verifyingIds = new Set();
-    let verifiedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    const verifiedSet = new Set();
+    const pendingTimers = new Map();
+    let leftForExternal = false;
 
     const bgMusic = document.getElementById('bgMusic');
     const audioStatus = document.getElementById('audioStatus');
@@ -465,9 +475,32 @@
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     }, { passive: true });
 
+    function resetVerification(notify = false) {
+      pendingTimers.forEach(timerId => clearTimeout(timerId));
+      pendingTimers.clear();
+      verifyingIds.clear();
+      verifiedSet.clear();
+      renderPage();
+      if (notify) showToast('Back aane par verification reset ho gaya. Dobara join karein.');
+    }
+
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !mp3Failed && bgMusic.paused) {
-        bgMusic.play().catch(() => {});
+      if (document.hidden) {
+        leftForExternal = true;
+      } else {
+        if (leftForExternal) {
+          leftForExternal = false;
+          resetVerification(true);
+        }
+        if (!mp3Failed && bgMusic.paused) {
+          bgMusic.play().catch(() => {});
+        }
+      }
+    });
+
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) {
+        resetVerification(false);
       }
     });
 
@@ -480,25 +513,24 @@
       toastTimer = setTimeout(() => { box.style.display = 'none'; }, 2200);
     }
 
-    function saveVerified() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...verifiedSet]));
-    }
-
     function joinAndVerify(id, url) {
       if (verifiedSet.has(id) || verifyingIds.has(id)) return;
 
       keepMusicOn();
+      leftForExternal = true;
       window.open(url, '_blank', 'noopener,noreferrer');
       verifyingIds.add(id);
       renderPage();
 
-      setTimeout(() => {
+      const timerId = setTimeout(() => {
+        pendingTimers.delete(id);
         verifyingIds.delete(id);
         verifiedSet.add(id);
-        saveVerified();
         renderPage();
         showToast('Verified');
       }, 2200);
+
+      pendingTimers.set(id, timerId);
     }
 
     function isPageComplete(pageNum) {
@@ -517,19 +549,17 @@
     function handleFooterAction() {
       if (currentPage === 1) {
         if (!isPageComplete(1)) {
-          showToast('Page 1 ke sabhi 7 channels verify karein.');
+          showToast('Page 1 ke sabhi 10 channels verify karein.');
           return;
         }
         currentPage = 2;
         renderPage();
       } else {
         if (!isPageComplete(2)) {
-          showToast('Page 2 ke sabhi 10 channels verify karein.');
+          showToast('Page 2 ke sabhi 13 channels verify karein.');
           return;
         }
-        verifiedSet.clear();
-        verifyingIds.clear();
-        saveVerified();
+        resetVerification(false);
         currentPage = 1;
         showToast('Completed. Restarting from Page 1.');
         renderPage();
