@@ -353,7 +353,7 @@
         <span class="audio-status" id="audioStatus">Tap to enable audio</span>
       </div>
       <h1 class="hero-title">Join &amp; Verify Channels</h1>
-      <p class="hero-sub">Har channel join karke verify karein. Page se back aane par verification reset ho jayega.</p>
+      <p class="hero-sub">Har session mein sabhi channels join karke verify karein, phir next page unlock hoga.</p>
 
       <div class="progress-box">
         <div class="progress-top">
@@ -407,14 +407,10 @@
       ]
     };
 
-    const LEGACY_STORAGE_KEY = 'rajawin_verified_channels_v2';
-    localStorage.removeItem(LEGACY_STORAGE_KEY);
-
+    // Session-only verification (no localStorage persistence)
     let currentPage = 1;
     const verifyingIds = new Set();
     const verifiedSet = new Set();
-    const pendingTimers = new Map();
-    let leftForExternal = false;
 
     const bgMusic = document.getElementById('bgMusic');
     const audioStatus = document.getElementById('audioStatus');
@@ -475,32 +471,9 @@
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     }, { passive: true });
 
-    function resetVerification(notify = false) {
-      pendingTimers.forEach(timerId => clearTimeout(timerId));
-      pendingTimers.clear();
-      verifyingIds.clear();
-      verifiedSet.clear();
-      renderPage();
-      if (notify) showToast('Back aane par verification reset ho gaya. Dobara join karein.');
-    }
-
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        leftForExternal = true;
-      } else {
-        if (leftForExternal) {
-          leftForExternal = false;
-          resetVerification(true);
-        }
-        if (!mp3Failed && bgMusic.paused) {
-          bgMusic.play().catch(() => {});
-        }
-      }
-    });
-
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted) {
-        resetVerification(false);
+      if (!document.hidden && !mp3Failed && bgMusic.paused) {
+        bgMusic.play().catch(() => {});
       }
     });
 
@@ -517,20 +490,16 @@
       if (verifiedSet.has(id) || verifyingIds.has(id)) return;
 
       keepMusicOn();
-      leftForExternal = true;
       window.open(url, '_blank', 'noopener,noreferrer');
       verifyingIds.add(id);
       renderPage();
 
-      const timerId = setTimeout(() => {
-        pendingTimers.delete(id);
+      setTimeout(() => {
         verifyingIds.delete(id);
         verifiedSet.add(id);
         renderPage();
         showToast('Verified');
       }, 2200);
-
-      pendingTimers.set(id, timerId);
     }
 
     function isPageComplete(pageNum) {
@@ -539,7 +508,7 @@
 
     function switchPage(pageNum) {
       if (pageNum === 2 && !isPageComplete(1)) {
-        showToast('Pehle Page 1 ke sabhi channels verify karein.');
+        showToast('Pehle Page 1 ke sabhi 10 channels verify karein.');
         return;
       }
       currentPage = pageNum;
@@ -559,7 +528,8 @@
           showToast('Page 2 ke sabhi 13 channels verify karein.');
           return;
         }
-        resetVerification(false);
+        verifiedSet.clear();
+        verifyingIds.clear();
         currentPage = 1;
         showToast('Completed. Restarting from Page 1.');
         renderPage();
